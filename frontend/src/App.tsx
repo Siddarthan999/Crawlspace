@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, Route, Routes, useLocation, useNavigate } from "react-router-dom";
-import { Clock3, Github, Search, Plus, ChevronRight, Gauge, LayoutDashboard, Link2Off, Network, Search as SearchIcon, PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import { Clock3, Github, Search, Plus, ChevronRight, Gauge, LayoutDashboard, Link2Off, Network, Search as SearchIcon, PanelLeftClose, PanelLeftOpen, Trash2 } from "lucide-react";
 import LighthousePage from "./pages/LighthousePage";
 import DomainsPage from "./pages/DomainsPage";
 import DomainDetailPage from "./pages/DomainDetailPage";
@@ -17,6 +17,7 @@ import CommandPalette from "./components/CommandPalette";
 import Logo from "./components/Logo";
 import { REPO_URL } from "./config";
 import { api } from "./api";
+import { confirmAndDeleteSite } from "./lib/deleteSite";
 
 function healthColor(score?: number | null) {
   if (score == null) return "var(--text-faint)";
@@ -45,6 +46,18 @@ function DomainsNavSection({ onNewCrawl }: { onNewCrawl: () => void }) {
 
   // refresh the list whenever we navigate (e.g. right after starting a new crawl)
   useEffect(() => { loadDomains(); }, [loc.pathname]);
+  // other screens (and deletes) announce changes so this list updates immediately instead of on the next poll
+  useEffect(() => {
+    const h = () => loadDomains();
+    window.addEventListener("crawlspace:changed", h);
+    return () => window.removeEventListener("crawlspace:changed", h);
+  }, []);
+
+  const remove = async (host: string) => {
+    if (!(await confirmAndDeleteSite(host))) return;
+    loadDomains();
+    if (loc.pathname === `/sites/${host}`) nav("/domains");
+  };
 
   return (
     <div>
@@ -62,11 +75,16 @@ function DomainsNavSection({ onNewCrawl }: { onNewCrawl: () => void }) {
         <div className="nav-sublist">
           {domains.length === 0 && <div className="nav-empty">No domains yet — start a crawl</div>}
           {domains.map((d) => (
-            <NavLink key={d.id} to={`/sites/${d.host}`} className={({ isActive }) => `nav-sub-item ${isActive ? "active" : ""}`}>
-              <span className={`health-dot ${running.has(d.id) ? "pulse" : ""}`} style={{ background: running.has(d.id) ? "var(--accent)" : healthColor(d.last_crawl?.health_score) }} />
-              <span className="nav-sub-label">{d.host}</span>
-              {d.last_crawl?.health_score != null && <span className="mono faint nav-sub-score">{Math.round(d.last_crawl.health_score)}</span>}
-            </NavLink>
+            <div key={d.id} className="nav-sub-row">
+              <NavLink to={`/sites/${d.host}`} className={({ isActive }) => `nav-sub-item ${isActive ? "active" : ""}`}>
+                <span className={`health-dot ${running.has(d.id) ? "pulse" : ""}`} style={{ background: running.has(d.id) ? "var(--accent)" : healthColor(d.last_crawl?.health_score) }} />
+                <span className="nav-sub-label">{d.host}</span>
+                {d.last_crawl?.health_score != null && <span className="mono faint nav-sub-score">{Math.round(d.last_crawl.health_score)}</span>}
+              </NavLink>
+              <button className="nav-sub-trash" title={`Delete ${d.host}`} aria-label={`Delete ${d.host}`} onClick={() => remove(d.host)}>
+                <Trash2 size={13} />
+              </button>
+            </div>
           ))}
         </div>
       )}

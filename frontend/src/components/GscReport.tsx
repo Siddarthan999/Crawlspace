@@ -98,7 +98,7 @@ export default function GscReport({ siteUrl }: { siteUrl: string }) {
       </div>
 
       <div className="panel" style={{ marginBottom: 16 }}>
-        <div className="panel-head"><div className="panel-title">{METRICS[metric].label.replace("Total ", "").replace("Average ", "")} over time</div></div>
+        <div className="panel-head"><div className="panel-title">{(() => { const t = METRICS[metric].label.replace("Total ", "").replace("Average ", ""); return t[0].toUpperCase() + t.slice(1); })()} over time</div></div>
         <div className="chart-legend"><span><span className="dot" style={{ background: "var(--accent)" }} /> This period</span><span><span className="dot" style={{ background: "var(--text-faint)" }} /> Previous period</span></div>
         <LineChart series={series} height={240} yFormat={fm} yMin={metric === "position" ? undefined : 0} invertY={metric === "position"}
           xFormat={(x) => new Date(x).toLocaleDateString(undefined, { month: "short", day: "numeric" })} />

@@ -59,7 +59,7 @@ the raw page data is already sitting in Postgres.
      depth distribution, avg response time.
    - **Issues** — not a flat list to scroll through. A **"Worth looking at first"**
      strip surfaces the 3–4 highest-impact issues automatically (ranked by severity
-     × how many pages are affected), as featured cards you can click straight into.
+     × how many pages are affected), as featured cards you can click straight into. (The rule: one error is worth ten warnings, and a warning ten notices — so three errors outrank two hundred notices.)
      Below that, every check is grouped into **category cards** (Titles, Headings,
      Images, Canonicals, Content, Security, and so on) — each shows its total count
      and a small color-coded bar for its error/warning/notice mix at a glance.

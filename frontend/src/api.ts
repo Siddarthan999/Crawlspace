@@ -106,6 +106,8 @@ export const api = {
   dashboard: {
     summary: () => req("/api/dashboard/summary"),
     site: (host: string) => req(`/api/dashboard/site/${encodeURIComponent(host)}`),
+    footprint: (host: string) => req(`/api/dashboard/site/${encodeURIComponent(host)}/footprint`),
+    deleteSite: (host: string) => req(`/api/dashboard/site/${encodeURIComponent(host)}`, { method: "DELETE" }),
   },
   compare: (a: number, b: number) => req(`/api/compare${qs({ a, b })}`),
   exportUrl: (cid: number, type: string, format: string) =>

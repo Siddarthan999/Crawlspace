@@ -43,3 +43,11 @@ export function healthColor(score?: number | null): string {
 export function pathOf(url: string): string {
   try { const u = new URL(url); return (u.pathname + u.search) || "/"; } catch { return url; }
 }
+
+/** Y-axis range for 0–100 scores. Always tops out at 100, but starts just below the lowest value
+ *  so a site going 80 → 87 is visible instead of squashed into the top fifth of a 0–100 chart. */
+export function scoreRange(values: (number | null | undefined)[]): [number, number] {
+  const v = values.filter((x): x is number => typeof x === "number");
+  if (!v.length) return [0, 100];
+  return [Math.max(0, Math.floor((Math.min(...v) - 10) / 10) * 10), 100];
+}

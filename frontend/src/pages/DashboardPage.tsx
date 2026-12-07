@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Plus, Globe, Gauge, Link2Off, Network, Clock3, ArrowRight, FileWarning, Files, Activity, Plug, CheckCircle2, CircleDashed, Zap } from "lucide-react";
+import { Plus, Globe, Gauge, Link2Off, Network, Clock3, ArrowRight, FileWarning, Files, Activity, Plug, CheckCircle2, CircleDashed, Zap, Trash2 } from "lucide-react";
+import { confirmAndDeleteSite } from "../lib/deleteSite";
 import { api } from "../api";
 import NewCrawlModal from "../components/NewCrawlModal";
 import Sparkline from "../components/Sparkline";
 import CountUp from "../components/CountUp";
 import { LineChart, Donut } from "../components/charts";
-import { timeAgo, parseTs, fmtDate, healthColor } from "../lib/format";
+import { timeAgo, parseTs, fmtDate, healthColor, scoreRange } from "../lib/format";
 
 export const SERIES_COLORS = ["var(--accent)", "var(--notice)", "var(--ok)", "var(--warning)", "var(--accent-hover)", "var(--text-dim)"];
 const ACTIVITY_ICON: Record<string, any> = { crawl: Globe, lighthouse: Gauge, outlinks: Link2Off, backlinks: Network };
@@ -56,7 +57,11 @@ export default function DashboardPage() {
   const [error, setError] = useState("");
 
   const load = () => api.dashboard.summary().then((d: any) => { setData(d); setError(""); }).catch((e: any) => setError(e.message));
-  useEffect(() => { load(); const t = setInterval(load, 5000); return () => clearInterval(t); }, []);
+  useEffect(() => {
+    load(); const t = setInterval(load, 5000);
+    window.addEventListener("crawlspace:changed", load);
+    return () => { clearInterval(t); window.removeEventListener("crawlspace:changed", load); };
+  }, []);
 
   const trendSeries = useMemo(() => (data?.health_trend || []).map((s: any, i: number) => ({
     name: s.host, color: SERIES_COLORS[i % SERIES_COLORS.length],
@@ -67,7 +72,9 @@ export default function DashboardPage() {
   if (!data) return <div className="empty"><span className="spinner" /></div>;
 
   const t = data.totals, sev = data.severity, g = data.integrations.gsc;
-  const providersOn = data.integrations.backlink_providers.filter((p: any) => p.configured).length;
+  // "your own crawls" is always on; count only the sources that need a key
+  const providersOn = data.integrations.backlink_providers.filter((p: any) => p.configured && p.id !== "local").length;
+  const [hMin, hMax] = scoreRange(trendSeries.flatMap((s: any) => s.points.map((p: any) => p.y)));
   const kpis = [
     { label: "Sites tracked", value: t.sites, icon: Globe, note: `${t.crawled_sites} crawled` },
     { label: "Pages crawled", value: t.pages, icon: Files, note: "latest crawl per site" },
@@ -91,7 +98,7 @@ export default function DashboardPage() {
 
       <QuickActions />
 
-      <div className="kpi-grid">
+      <div className="kpi-grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))" }}>
         {kpis.map((k) => (
           <div key={k.label} className="kpi">
             <div className="kpi-label"><k.icon size={13} /> {k.label}</div>
@@ -105,7 +112,7 @@ export default function DashboardPage() {
         <div className="panel">
           <div className="panel-head"><div><div className="panel-title">Health score over time</div><div className="panel-sub">One line per site, one point per completed crawl</div></div></div>
           {trendSeries.length > 0 && <div className="chart-legend">{trendSeries.map((s: any) => <span key={s.name}><span className="dot" style={{ background: s.color }} /> {s.name}</span>)}</div>}
-          <LineChart series={trendSeries} height={230} yMin={0} yMax={100} empty="Run at least two crawls of a site to see its trend" xFormat={(x) => fmtDate(new Date(x).toISOString())} />
+          <LineChart series={trendSeries} height={230} yMin={hMin} yMax={hMax} empty="Run at least two crawls of a site to see its trend" xFormat={(x) => fmtDate(new Date(x).toISOString())} />
         </div>
         <div className="panel">
           <div className="panel-head"><div><div className="panel-title">Open issues</div><div className="panel-sub">From each site's latest crawl</div></div></div>
@@ -142,7 +149,9 @@ export default function DashboardPage() {
                       {s.schedules > 0 && <span className="module-chip on"><Clock3 size={11} /> {s.schedules}</span>}
                     </div></td>
                     <td className="faint" style={{ whiteSpace: "nowrap" }}>{timeAgo(s.last_activity)}</td>
-                    <td><ArrowRight size={14} className="faint" /></td>
+                    <td><div style={{ display: "flex", alignItems: "center", gap: 4 }}>
+                      <button className="icon-btn" title={`Delete ${s.host}`} aria-label={`Delete ${s.host}`} onClick={(e) => { e.stopPropagation(); confirmAndDeleteSite(s.host); }}><Trash2 size={13} /></button>
+                      <ArrowRight size={14} className="faint" /></div></td>
                   </tr>
                 );
               })}

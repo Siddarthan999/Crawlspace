@@ -14,6 +14,7 @@ from ..crawler.normalize import clean_seed, host_key, host_of
 from ..db import get_db
 from ..integrations import backlinks as bl
 from ..integrations import gsc
+from .domains import purge_site, site_footprint
 from ..models import BacklinkLookup, Crawl, Domain, Issue, LighthouseRun, OutlinkRun, Schedule
 
 router = APIRouter(prefix="/api/dashboard", tags=["dashboard"])
@@ -225,7 +226,7 @@ def site_detail(host: str, db: Session = Depends(get_db)):
     if latest_done:
         rows = db.execute(select(Issue.check_id, Issue.severity, Issue.category, func.count())
                           .where(Issue.crawl_id == latest_done.id).group_by(Issue.check_id, Issue.severity, Issue.category)).all()
-        weight = dict(error=4, warning=2, notice=1)
+        weight = dict(error=100, warning=10, notice=1)  # same rule as the Issues explorer: an error ~ ten warnings ~ a hundred notices
         rows = sorted(rows, key=lambda r: weight.get(r[1], 0) * r[3], reverse=True)[:8]
         top_issues = [dict(check_id=r[0], severity=r[1], category=r[2], count=r[3],
                            label=CHECKS[r[0]].label if r[0] in CHECKS else r[0]) for r in rows]
@@ -245,3 +246,14 @@ def site_detail(host: str, db: Session = Depends(get_db)):
         all_hosts = sorted(all_hosts + [h])
     return dict(host=h, domain_id=site["domain_id"], hosts=all_hosts, site=site, crawls=crawls, top_issues=top_issues,
                 lighthouse=lighthouse, outlinks=outlinks, backlinks=backlinks, schedules=schedules)
+
+
+@router.get("/site/{host}/footprint")
+def footprint(host: str, db: Session = Depends(get_db)):
+    """How much is stored for a site — used to tell you exactly what a delete will remove."""
+    return site_footprint(db, host)
+
+
+@router.delete("/site/{host}")
+def delete_site(host: str, db: Session = Depends(get_db)):
+    return purge_site(db, host)

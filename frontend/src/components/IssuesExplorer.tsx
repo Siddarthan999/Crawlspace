@@ -28,7 +28,9 @@ const CATEGORY_META: Record<string, { label: string; icon: any; blurb: string }>
   site_structure: { label: "Site structure", icon: GitBranch, blurb: "Orphan pages, internal linking" },
   sitemaps: { label: "Sitemaps", icon: MapIcon, blurb: "Coverage vs. what was crawled" },
 };
-const SEV_WEIGHT: Record<string, number> = { error: 4, warning: 2, notice: 1 };
+// One error counts as ten warnings, and one warning as ten notices — so a handful of real errors outranks
+// hundreds of low-severity notices (a 4/2/1 weighting let 220 notices bury 3 errors).
+const SEV_WEIGHT: Record<string, number> = { error: 100, warning: 10, notice: 1 };
 const fallbackMeta = { label: "Other", icon: AlertTriangle, blurb: "" };
 
 export default function IssuesExplorer({ cid }: { cid: number }) {

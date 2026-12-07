@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Globe2, FileWarning, Files, Plus, Trash2, RotateCw, LayoutGrid, List } from "lucide-react";
 import { api } from "../api";
+import { confirmAndDeleteSite } from "../lib/deleteSite";
 import NewCrawlModal from "../components/NewCrawlModal";
 import { HealthRing } from "../components/HealthRing";
 import { CrawlStatusBadge } from "../components/Badges";
@@ -30,16 +31,15 @@ export default function DomainsPage() {
     api.domains.list().then(setDomains).finally(() => setLoading(false));
   };
   useEffect(load, []);
+  useEffect(() => { const h = () => load(); window.addEventListener("crawlspace:changed", h); return () => window.removeEventListener("crawlspace:changed", h); }, []);
 
   const filtered = domains.filter((d) => d.host.toLowerCase().includes(search.toLowerCase()));
   const totalIssues = domains.reduce((n, d) => n + (d.last_crawl?.stats?.issues_total || 0), 0);
   const totalPages = domains.reduce((n, d) => n + (d.last_crawl?.stats?.total_pages || 0), 0);
 
-  const deleteDomain = async (e: React.MouseEvent, id: number, host: string) => {
+  const deleteDomain = async (e: React.MouseEvent, _id: number, host: string) => {
     e.stopPropagation();
-    if (!confirm(`Delete ${host} and all its crawl history? This can't be undone.`)) return;
-    await api.domains.delete(id);
-    load();
+    if (await confirmAndDeleteSite(host)) load();
   };
   const rescan = (e: React.MouseEvent) => { e.stopPropagation(); setModalOpen(true); };
 

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { Globe, Gauge, Link2Off, Network, Search, Clock3, LayoutDashboard, Plus, ChevronRight, Trash2 } from "lucide-react";
+import { confirmAndDeleteSite } from "../lib/deleteSite";
 import { api } from "../api";
 import CrawlHistory from "../components/CrawlHistory";
 import GscReport from "../components/GscReport";
@@ -9,7 +10,7 @@ import { LineChart, StackedBars, HBars } from "../components/charts";
 import { HealthRing } from "../components/HealthRing";
 import { ScoreRing } from "../components/ScoreRing";
 import CountUp from "../components/CountUp";
-import { fmtDate, fmtDateTime, parseTs, timeAgo, healthColor, pathOf, compact } from "../lib/format";
+import { fmtDate, fmtDateTime, parseTs, timeAgo, healthColor, pathOf, compact, scoreRange } from "../lib/format";
 
 const TABS = [
   { id: "overview", label: "Overview", icon: LayoutDashboard },
@@ -55,7 +56,7 @@ function Overview({ d, go, onCrawl }: { d: any; go: (t: TabId) => void; onCrawl:
 
           <div className="grid-21">
             <div className="panel"><div className="panel-head"><div><div className="panel-title">Health score over time</div><div className="panel-sub">{done.length} completed crawl{done.length === 1 ? "" : "s"}</div></div></div>
-              <LineChart series={healthSeries} height={220} yMin={0} yMax={100} xFormat={xFmt} empty="Run a second crawl to see how health is trending" /></div>
+              <LineChart series={healthSeries} height={220} yMin={scoreRange(done.map((c: any) => c.health_score))[0]} yMax={100} xFormat={xFmt} empty="Run a second crawl to see how health is trending" /></div>
             <div className="panel"><div className="panel-head"><div className="panel-title">Issues per crawl</div></div>
               <StackedBars height={220} names={["Errors", "Warnings", "Notices"]} colors={["var(--error)", "var(--warning)", "var(--notice)"]}
                 data={done.slice(-12).map((c: any) => ({ label: fmtDate(c.created_at), values: [c.errors || 0, c.warnings || 0, c.notices || 0] }))} /></div>
@@ -124,7 +125,7 @@ function LighthouseTab({ d, host }: { d: any; host: string }) {
       </div>
       <div className="panel" style={{ marginBottom: 16 }}>
         <div className="chart-legend">{[["Performance", "var(--accent)"], ["Accessibility", "var(--notice)"], ["Best practices", "var(--ok)"], ["SEO", "var(--warning)"]].map(([n, c]) => <span key={n}><span className="dot" style={{ background: c }} /> {n}</span>)}</div>
-        <LineChart height={230} yMin={0} yMax={100} xFormat={xFmt} empty="Run this audit at least twice to see a trend"
+        <LineChart height={230} yMin={scoreRange(runs.flatMap((r: any) => Object.values(r.scores || {}) as number[]))[0]} yMax={100} xFormat={xFmt} empty="Run this audit at least twice to see a trend"
           series={[line("Performance", "performance", "var(--accent)"), line("Accessibility", "accessibility", "var(--notice)"), line("Best practices", "best_practices", "var(--ok)"), line("SEO", "seo", "var(--warning)")]} />
       </div>
       <div className="card"><table>
@@ -267,6 +268,7 @@ export default function SitePage() {
           <button className="btn" onClick={() => nav(`/lighthouse?url=${enc("https://" + d.host)}`)}><Gauge size={14} /> Lighthouse</button>
           <button className="btn" onClick={() => nav(`/outlinks?url=${enc("https://" + d.host)}`)}><Link2Off size={14} /> Links</button>
           <button className="btn" onClick={() => nav(`/backlinks?target=${enc(d.host)}`)}><Network size={14} /> Backlinks</button>
+          <button className="btn btn-danger" title={`Delete ${d.host} and everything stored for it`} onClick={async () => { if (await confirmAndDeleteSite(d.host)) nav("/domains"); }}><Trash2 size={14} /> Delete</button>
         </div>
       </div>
 

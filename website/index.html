@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crawlspace — a self-hosted SEO crawler and audit dashboard</title>
+<meta name="description" content="Crawlspace is a free, open-source, self-hosted SEO crawler. Crawl your sites with no page limits, then keep Lighthouse, link checks, backlinks and Google Search Console together in one dashboard.">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://siddarthan999.github.io/Crawlspace/">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Crawlspace — self-hosted SEO crawler and audit dashboard">
+<meta property="og:description" content="Crawl your sites with no page limits, then keep Lighthouse, link checks, backlinks and Search Console together. Free, open source, runs on your machine.">
+<meta property="og:url" content="https://siddarthan999.github.io/Crawlspace/">
+<meta property="og:image" content="https://siddarthan999.github.io/Crawlspace/assets/img/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>document.documentElement.classList.add("js")</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Crawlspace","applicationCategory":"DeveloperApplication","operatingSystem":"Docker (Linux, macOS, Windows)","description":"A self-hosted SEO crawler and audit dashboard.","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"codeRepository":"https://github.com/Siddarthan999/Crawlspace","url":"https://siddarthan999.github.io/Crawlspace/"}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Crawlspace home"><img src="assets/favicon.svg" width="28" height="28" alt="">Crawlspace</a>
+    <nav class="links" id="links" aria-label="Sections">
+      <a href="#demo">Demo</a><a href="#features">Features</a><a href="#how">How it works</a><a href="#integrations">Integrations</a><a href="#quickstart">Quick start</a><a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-right">
+      <button class="kbd-btn" id="palbtn" type="button" aria-label="Open quick navigation"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Jump to…</span><kbd>Ctrl K</kbd></button>
+      <a class="btn sm" href="https://github.com/Siddarthan999/Crawlspace" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span>GitHub</span></a>
+      <button class="menu-btn" id="menubtn" type="button" aria-label="Menu" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap">
+    <a class="eyebrow reveal" href="#quickstart"><b>Open source</b> Self-hosted · MIT licensed <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+    <h1 class="reveal" style="--d:.05s">Crawl it. Audit it. <span class="grad">Watch it improve.</span></h1>
+    <p class="sub reveal" style="--d:.1s">Crawlspace is an SEO crawler and audit dashboard that runs on your own machine. Crawl your sites with no page limits, then keep Lighthouse, link checks, backlinks and Google Search Console together in one place.</p>
+    <div class="cta reveal" style="--d:.15s">
+      <a class="btn primary" href="#quickstart"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>Get started</a>
+      <a class="btn" href="#demo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>Watch the demo</a>
+    </div>
+    <div class="facts reveal" style="--d:.2s">
+      <span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No page or depth caps</span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>40+ SEO checks</span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>One Docker command</span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Your data stays local</span>
+    </div>
+    <div class="hero-visual reveal" style="--d:.25s" id="heroVisual">
+      <div class="tilt" id="tilt">
+        <div class="browser">
+          <div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="url">localhost:8080</div><div class="bar-spacer"></div></div>
+          <div class="screen"><img src="assets/img/dashboard.webp" width="1600" height="1000" alt="The Crawlspace dashboard: KPIs across three sites, a health-score trend chart, an open-issues donut and a table of sites with their crawl, Lighthouse, link and backlink status."></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip wrap reveal">
+  Works with the tools you already use
+  <ul><li>Google Search Console</li><li>PageSpeed Insights</li><li>Bing Webmaster Tools</li><li>Open PageRank</li><li>Docker</li><li>PostgreSQL</li></ul>
+</div>
+
+<section id="demo" aria-labelledby="demo-h">
+  <div class="wrap">
+    <div class="head reveal"><div class="kicker">See it in action</div><h2 id="demo-h">Real clips from the real app.</h2><p class="lead">Eight short walkthroughs, recorded from Crawlspace itself. Pick one — or let it play through.</p></div>
+    <div class="demo reveal">
+      <div class="tabs" role="tablist" aria-label="Demo clips" id="tabs">
+        <button class="tab" role="tab" data-clip="dashboard" aria-selected="true"><span class="badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg></span><b>Dashboard</b><small>0:20</small><span class="d">Every site, trend and tool in one view.</span></button>
+        <button class="tab" role="tab" data-clip="crawl" aria-selected="false"><span class="badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span><b>Start a crawl</b><small>0:27</small><span class="d">Paste any URL — even one with a path — and watch it crawl live.</span></button>
+        <button class="tab" role="tab" data-clip="issues" aria-selected="false"><span class="badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg></span><b>Find what matters</b><small>0:23</small><span class="d">Issues by category, most serious first, down to the exact URL.</span></button>
+        <button class="tab" role="tab" data-clip="structure" aria-selected="false"><span class="badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><line x1="6" x2="6" y1="3" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg></span><b>Site structure</b><small>0:13</small><span class="d">Explore your URL tree and expand any branch.</span></button>
+        <button class="tab" role="tab" data-clip="lighthouse" aria-selected="false"><span class="badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span><b>Lighthouse</b><small>0:12</small><span class="d">Core Web Vitals with lab and field data.</span></button>
+        <button class="tab" role="tab" data-clip="links" aria-selected="false"><span class="badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17H7A5 5 0 0 1 7 7"/><path d="M15 7h2a5 5 0 0 1 4 8"/><line x1="8" x2="12" y1="12" y2="12"/><line x1="2" x2="22" y1="2" y2="22"/></svg></span><b>Outgoing links</b><small>0:16</small><span class="d">Scan a page; every link sorted into OK, redirect, restricted or broken.</span></button>
+        <button class="tab" role="tab" data-clip="searchconsole" aria-selected="false"><span class="badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span><b>Search Console</b><small>0:15</small><span class="d">Real traffic beside your crawl — fix what costs clicks first.</span></button>
+        <button class="tab" role="tab" data-clip="workspace" aria-selected="false"><span class="badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3"/></svg></span><b>Built for speed</b><small>0:29</small><span class="d">Command palette, page search and a sidebar that gets out of the way.</span></button>
+      </div>
+      <div class="player paused" id="player" role="tabpanel" aria-label="Selected demo clip">
+        <div class="browser">
+          <div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="url">localhost:8080</div><div class="bar-spacer"></div></div>
+          <div class="screen" id="screen">
+            <video id="vid" muted playsinline preload="metadata" poster="assets/clips/dashboard.webp" aria-label="Demo clip of Crawlspace"><source id="vsrc" src="assets/clips/dashboard.mp4" type="video/mp4"></video>
+            <button class="big-play" id="bigplay" type="button" aria-label="Play demo"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg></span></button>
+            <button class="pbtn" id="pbtn" type="button" aria-label="Pause demo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></svg><span>Pause</span></button>
+          </div>
+        </div>
+        <div class="caption"><span><b id="cap-t">Dashboard</b> — <span id="cap-d">every site, trend and tool in one view.</span></span><span>Fictional sample site (example.com). Search Console, Bing and PageSpeed numbers are sample data.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features" aria-labelledby="feat-h">
+  <div class="wrap">
+    <div class="head reveal"><div class="kicker">Features</div><h2 id="feat-h">Everything an SEO audit needs, in one self-hosted tool.</h2><p class="lead">Crawl, diagnose, measure and monitor — without page caps, accounts or a subscription.</p></div>
+    <div class="grid" id="cards">
+      <article class="card reveal"><div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></div><h3>A crawler without artificial limits</h3><p>Respects robots.txt, reads sitemaps, follows redirects and checks images and media. You set the limits — there's no page or depth cap.</p></article>
+      <article class="card reveal" style="--d:.05s"><div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg></div><h3>JavaScript rendering when you need it</h3><p>Switch on headless Chromium for a crawl to see what a browser sees on client-rendered sites.</p></article>
+      <article class="card reveal" style="--d:.1s"><div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg></div><h3>40+ checks, ranked by what matters</h3><p>Titles, meta, headings, canonicals, hreflang, structured data, duplicates and near-duplicates. A few errors outrank hundreds of notices.</p></article>
+      <article class="card reveal"><div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg></div><h3>One dashboard, organised by site</h3><p>Run anything on any URL — paths included. It's filed under its domain, with health and trend charts per site.</p></article>
+      <article class="card reveal" style="--d:.05s"><div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><line x1="6" x2="6" y1="3" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg></div><h3>Site structure tree</h3><p>See your URL hierarchy laid out left to right. Expand branches, spot thin sections and broken paths.</p></article>
+      <article class="card reveal" style="--d:.1s"><div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></div><h3>Lighthouse &amp; Core Web Vitals</h3><p>Mobile and desktop audits through PageSpeed Insights, with lab and field data tracked over time.</p></article>
+      <article class="card reveal"><div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17H7A5 5 0 0 1 7 7"/><path d="M15 7h2a5 5 0 0 1 4 8"/><line x1="8" x2="12" y1="12" y2="12"/><line x1="2" x2="22" y1="2" y2="22"/></svg></div><h3>Outgoing-link checker</h3><p>Paste a page and every link is checked, then sorted into OK, redirect, restricted or broken — with anchors, rel attributes and chains.</p></article>
+      <article class="card reveal" style="--d:.05s"><div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></svg></div><h3>Backlinks from free sources</h3><p>Your own crawls, Bing Webmaster Tools and Open PageRank — and upfront about what "free" can and can't do.</p></article>
+      <article class="card reveal" style="--d:.1s"><div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div><h3>Search Console, joined to your crawl</h3><p>Clicks, impressions, queries and URL inspection — plus a Fix-priority view of pages that earn clicks <em>and</em> have problems.</p></article>
+      <article class="card reveal"><div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><path d="M11 18H8a2 2 0 0 1-2-2V9"/></svg></div><h3>Compare, schedule, export</h3><p>Diff two crawls to see what changed, run crawls on a schedule, and export to CSV, JSON or XLSX.</p></article>
+      <article class="card reveal" style="--d:.05s"><div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3"/></svg></div><h3>Built for keyboards</h3><p>A command palette that searches actions and every crawled page, a collapsible sidebar, and Escape that closes the right thing.</p></article>
+      <article class="card reveal" style="--d:.1s"><div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><h3>Your data stays yours</h3><p>Self-hosted with Docker. No account and no telemetry — it only talks to the sites and APIs you point it at.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="screens" aria-labelledby="scr-h">
+  <div class="wrap">
+    <div class="head reveal"><div class="kicker">Screens</div><h2 id="scr-h">A closer look.</h2><p class="lead">Click any screenshot to enlarge it. Dark by default, with a palette defined entirely in CSS variables.</p></div>
+    <div class="shots" id="shots">
+      <button class="shot reveal" type="button" data-src="assets/img/issues.webp" data-cap="Issues explorer — the most serious problems first, grouped by category."><img loading="lazy" src="assets/img/issues.webp" width="1600" height="1000" alt="Issues explorer showing priority cards and issues grouped by category"><span class="t"><b>Issues explorer</b><span>Most serious problems first</span></span></button>
+      <button class="shot reveal" style="--d:.05s" type="button" data-src="assets/img/structure.webp" data-cap="Site structure — your URL tree, left to right, expandable branch by branch."><img loading="lazy" src="assets/img/structure.webp" width="1600" height="1000" alt="Site structure tree with the products branch expanded"><span class="t"><b>Site structure</b><span>Expand any branch</span></span></button>
+      <button class="shot reveal" style="--d:.1s" type="button" data-src="assets/img/lighthouse.webp" data-cap="Lighthouse — scores, Core Web Vitals and real-world field data."><img loading="lazy" src="assets/img/lighthouse.webp" width="1600" height="1000" alt="Lighthouse results with score rings and Core Web Vitals"><span class="t"><b>Lighthouse</b><span>Lab and field data</span></span></button>
+      <button class="shot reveal" type="button" data-src="assets/img/links.webp" data-cap="Outgoing links — OK, redirect, restricted and broken, with a filterable table."><img loading="lazy" src="assets/img/links.webp" width="1600" height="1000" alt="Outgoing-link results with a link-health donut and filter chips"><span class="t"><b>Outgoing links</b><span>Find every broken link on a page</span></span></button>
+      <button class="shot reveal" style="--d:.05s" type="button" data-src="assets/img/backlinks.webp" data-cap="Backlinks — from your own crawls, Bing Webmaster Tools and Open PageRank."><img loading="lazy" src="assets/img/backlinks.webp" width="1600" height="1000" alt="Backlinks results with referring domains and anchor text"><span class="t"><b>Backlinks</b><span>Free sources, honestly labelled</span></span></button>
+      <button class="shot reveal" style="--d:.1s" type="button" data-src="assets/img/searchconsole.webp" data-cap="Search Console — clicks, impressions, position, with the previous period overlaid."><img loading="lazy" src="assets/img/searchconsole.webp" width="1600" height="1000" alt="Search Console performance chart with KPI cards"><span class="t"><b>Search Console</b><span>Performance and indexing</span></span></button>
+    </div>
+  </div>
+</section>
+
+<section id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <div class="head center reveal"><div class="kicker">How it works</div><h2 id="how-h">From URL to fix list in three steps.</h2></div>
+    <div class="steps">
+      <div class="step reveal"><span class="n">01</span><h3>Paste a URL</h3><p>A domain, or any page on it. Everything you run is filed under that domain.</p>
+        <div class="mini" aria-hidden="true"><div class="field"><span class="typed">https://yoursite.com/blog</span></div><span class="go">Crawl site</span><div class="hint">…or run Lighthouse, check links, look up backlinks.</div></div></div>
+      <div class="step reveal" style="--d:.08s"><span class="n">02</span><h3>Crawl &amp; analyze</h3><p>Pages are fetched politely, parsed, and checked against 40+ rules as they arrive.</p>
+        <div class="mini" aria-hidden="true"><div class="prog"><i></i></div><div class="feed"><div style="--i:0"><span class="s2xx">200</span> /products/tents/</div><div style="--i:1"><span class="s2xx">200</span> /guides/winter-camping</div><div style="--i:2"><span class="s3xx">301</span> /legacy/tents → /products/tents/</div><div style="--i:3"><span class="s4xx">404</span> /blog/old-gear-review</div><div style="--i:4"><span class="s2xx">200</span> /support/warranty</div></div></div></div>
+      <div class="step reveal" style="--d:.16s"><span class="n">03</span><h3>Fix what matters first</h3><p>Issues are ranked so a handful of errors outrank hundreds of notices.</p>
+        <div class="mini" aria-hidden="true"><div class="pr"><span class="sev e">error</span><span>Client error (4xx)</span><b>3</b></div><div class="pr"><span class="sev w">warning</span><span>Title too long</span><b>21</b></div><div class="pr"><span class="sev w">warning</span><span>Missing meta description</span><b>8</b></div><div class="pr"><span class="sev n">notice</span><span>Images missing dimensions</span><b>73</b></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="integrations" aria-labelledby="int-h">
+  <div class="wrap">
+    <div class="head reveal"><div class="kicker">Integrations</div><h2 id="int-h">Plug in what you have. Skip what you don't.</h2><p class="lead">Nothing here is required. Each integration switches on when its key is present — and the app tells you exactly what's missing.</p></div>
+    <div class="integ">
+      <div class="int reveal"><div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div><div><h3>Google Search Console</h3><p>Sign in once with OAuth. Read-only access to clicks, impressions, queries, indexing status and sitemaps.</p><span class="tag">read-only OAuth</span></div></div>
+      <div class="int reveal" style="--d:.05s"><div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></div><div><h3>PageSpeed Insights</h3><p>Lighthouse scores and Core Web Vitals for any URL. Works without a key; add a free one for a bigger quota.</p><span class="tag">free key optional</span></div></div>
+      <div class="int reveal"><div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></svg></div><div><h3>Bing Webmaster Tools</h3><p>Real backlink counts, source URLs and anchor text — for sites you've verified in your own Bing account.</p><span class="tag">your own sites</span></div></div>
+      <div class="int reveal" style="--d:.05s"><div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg></div><div><h3>Open PageRank</h3><p>A 0–10 domain authority score and global rank for any domain, from the Common Crawl link graph.</p><span class="tag">free key</span></div></div>
+    </div>
+    <div class="note reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><div><b>An honest note on "free" backlinks.</b> No free API lists the backlinks of <em>any</em> website — that index is what paid tools charge for. Crawlspace uses the genuinely free sources and labels exactly what each one can and can't tell you.</div></div>
+  </div>
+</section>
+
+<section id="quickstart" aria-labelledby="qs-h">
+  <div class="wrap">
+    <div class="head reveal"><div class="kicker">Quick start</div><h2 id="qs-h">Running in about five minutes.</h2><p class="lead">You need Docker with Compose. Nothing else to install.</p></div>
+    <div class="qs">
+      <div class="term reveal">
+        <div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="url">terminal</div><button class="copy" id="copy" type="button" data-copy="git clone https://github.com/Siddarthan999/Crawlspace.git&#10;cd Crawlspace&#10;cp .env.example .env&#10;docker compose up --build"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div>
+<pre><code><span class="p">$</span> git clone https://github.com/Siddarthan999/Crawlspace.git
+<span class="p">$</span> cd Crawlspace
+<span class="p">$</span> cp .env.example .env   <span class="c"># optional — every setting has a default</span>
+<span class="p">$</span> docker compose up --build
+
+<span class="c"># then open</span>
+<span class="p">→</span> http://localhost:8080</code></pre>
+      </div>
+      <ul class="list reveal" style="--d:.08s">
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>First build takes a few minutes</b><span>It pulls a Chromium image for JavaScript rendering. After that it starts in seconds.</span></div></li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Safe by default</b><span>Listens on 127.0.0.1 only. There's no login, so put authentication in front of it before exposing it to a network.</span></div></li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Add integrations later</b><span>Search Console, Bing and Open PageRank keys go in <code class="mono">.env</code>. The <a href="https://github.com/Siddarthan999/Crawlspace/blob/HEAD/docs/ADVANCED.md#integrations-setup" style="color:var(--accent-hover);text-decoration:underline;text-underline-offset:3px">setup guide</a> walks through each.</span></div></li>
+      </ul>
+    </div>
+    <div class="stack reveal" aria-label="Built with"><span>FastAPI</span><span>SQLAlchemy</span><span>PostgreSQL</span><span>React + TypeScript</span><span>Vite</span><span>Playwright</span><span>Docker Compose</span><span>d3</span></div>
+  </div>
+</section>
+
+<section id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="head center reveal"><div class="kicker">FAQ</div><h2 id="faq-h">Questions, answered.</h2></div>
+    <div class="faq reveal">
+      <details><summary>Is it really free?</summary><p>Yes. Crawlspace is MIT licensed — use it, change it, run it for clients. The optional integrations use free tiers; you bring your own keys.</p></details>
+      <details><summary>Does it send my data anywhere?</summary><p>It only makes requests to the sites you ask it to crawl and to the APIs you switch on (Google, Bing, Open PageRank, PageSpeed Insights). There is no telemetry, and this site's fonts and images are all self-hosted.</p></details>
+      <details><summary>Can it crawl JavaScript-heavy sites?</summary><p>Yes. Turn on JavaScript rendering for a crawl and pages are loaded in headless Chromium before they're analyzed. It's slower than plain HTML crawling, so it's off by default.</p></details>
+      <details><summary>How big a site can it handle?</summary><p>There are no artificial caps on pages or depth. The practical limit is your machine, the database and your patience. It's built for single-user, self-hosted use rather than crawling the whole web.</p></details>
+      <details><summary>Why are backlinks limited to free sources?</summary><p>Because no free API will list every backlink to an arbitrary site — building that index is what paid tools charge for. Crawlspace uses your own crawls, Bing Webmaster Tools (for sites you own) and Open PageRank, and labels each one clearly.</p></details>
+      <details><summary>Are the demo clips real?</summary><p>The clips are screen recordings of the real app, running on a fictional sample site. The Search Console, Bing and PageSpeed figures in them are sample data, since a demo can't use anyone's real account.</p></details>
+      <details><summary>Is it safe to put on the internet?</summary><p>Not as-is. There's no login, and it fetches whatever URLs you give it. By default it only listens on 127.0.0.1. If you expose it, put authentication in front — a reverse proxy with basic auth or SSO is enough.</p></details>
+      <details><summary>Where do I report a bug or ask for a feature?</summary><p>On <a href="https://github.com/Siddarthan999/Crawlspace/issues" rel="noopener">GitHub Issues</a>. Pull requests are welcome too — the <a href="https://github.com/Siddarthan999/Crawlspace/blob/HEAD/CONTRIBUTING.md" rel="noopener">contributing guide</a> has the details.</p></details>
+    </div>
+    <div class="final reveal"><h2>Own your SEO data.</h2><p class="lead" style="max-width:52ch;margin-inline:auto">Crawl without limits, keep every tool in one dashboard, and keep it all on your machine.</p>
+      <div class="cta"><a class="btn primary" href="https://github.com/Siddarthan999/Crawlspace" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>Star on GitHub</a><a class="btn" href="#quickstart"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>Quick start</a></div></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><a class="brand" href="#top"><img src="assets/favicon.svg" width="28" height="28" alt="">Crawlspace</a><p>A self-hosted SEO crawler and audit dashboard. Free and open source.</p></div>
+    <div class="fl">
+      <div><b>Project</b><a href="https://github.com/Siddarthan999/Crawlspace" rel="noopener">GitHub</a><a href="https://github.com/Siddarthan999/Crawlspace/issues" rel="noopener">Issues</a><a href="https://github.com/Siddarthan999/Crawlspace/blob/HEAD/LICENSE" rel="noopener">MIT license</a></div>
+      <div><b>Docs</b><a href="https://github.com/Siddarthan999/Crawlspace/blob/HEAD/README.md" rel="noopener">README</a><a href="https://github.com/Siddarthan999/Crawlspace/blob/HEAD/docs/ADVANCED.md" rel="noopener">In-depth docs</a><a href="https://github.com/Siddarthan999/Crawlspace/blob/HEAD/CONTRIBUTING.md" rel="noopener">Contributing</a></div>
+      <div><b>On this page</b><a href="#demo">Demo</a><a href="#features">Features</a><a href="#faq">FAQ</a></div>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:32px">© <span id="yr">2026</span> Crawlspace contributors · Released under the MIT license.</div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Screenshot viewer"><button class="x" type="button" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button><button class="prev" type="button" aria-label="Previous"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><figure><img id="lbimg" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><figcaption id="lbcap"></figcaption></figure><button class="next" type="button" aria-label="Next"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div>
+
+<div class="pal" id="pal" role="dialog" aria-modal="true" aria-label="Quick navigation">
+  <div class="pal-box"><div class="pal-in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="palq" type="text" placeholder="Jump to a section or link…" autocomplete="off" aria-label="Search"><kbd>esc</kbd></div><div class="pal-list" id="pallist"></div><div class="pal-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span></div></div>
+</div>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

@@ -139,6 +139,9 @@ def sitemap_bad(pages, params):
 def sitemap_missing(pages, params):
     out = []
     for p in pages:
+        # sitemaps list pages; images, scripts and PDFs are not "pages missing from the sitemap"
+        if p.get("resource_type", "page") != "page":
+            continue
         if p.get("status_code") == 200 and p.get("indexable") and not p.get("in_sitemap"):
             out.append(issue("sitemap.orphan_indexable", "sitemaps", "notice", p, "Indexable page is not listed in the sitemap"))
     return out

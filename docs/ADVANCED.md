@@ -289,6 +289,9 @@ seo-crawler/
         └── lib/format.ts       # date / number formatting helpers
 ```
 
+`website/` is a separate, dependency-free static site (plain HTML/CSS/JS plus screen recordings of the app) for
+publishing on GitHub Pages or Vercel; see `website/README.md`. `.github/workflows/deploy-website.yml` deploys it.
+
 ## Toggling features
 
 Three levels, same as the original plan:

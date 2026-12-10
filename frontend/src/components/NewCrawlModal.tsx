@@ -1,3 +1,4 @@
+import { useEscape } from "../lib/useEscape";
 import { useEffect, useMemo, useState } from "react";
 import { Zap, Globe, Share2, Map as MapIcon, ListTree, MonitorPlay, Sliders, ListChecks, X } from "lucide-react";
 import { api } from "../api";
@@ -19,6 +20,7 @@ const TABS = [
 
 export default function NewCrawlModal({ onClose, onCreated, initialSeed }:
   { onClose: () => void; onCreated: (id: number) => void; initialSeed?: string }) {
+  useEscape(onClose);
   const [seeds, setSeeds] = useState(initialSeed || "");
   const [preset, setPreset] = useState("quick");
   const [tab, setTab] = useState<typeof TABS[number]["id"]>("setup");

@@ -1,3 +1,4 @@
+import { useEscape } from "../lib/useEscape";
 import { useEffect, useMemo, useState } from "react";
 import {
   Type, FileText, Heading, Image as ImageIcon, Link2, ShieldAlert, Languages, Braces,
@@ -138,6 +139,7 @@ function CategoryPanel({ cid, category, checks, meta, onClose, onOpenPage }:
   const [openCheck, setOpenCheck] = useState<string | null>(checks.length === 1 ? checks[0].check_id : null);
   const [rows, setRows] = useState<any[]>([]);
   const Icon = meta.icon;
+  useEscape(onClose);
 
   useEffect(() => {
     if (openCheck) api.issues.list(cid, { check_id: openCheck, limit: 300 }).then((r) => setRows(r.items));

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { hierarchy, tree, HierarchyPointNode } from "d3-hierarchy";
 import { linkHorizontal } from "d3-shape";
 import { select } from "d3-selection";
-import { zoom, zoomIdentity, ZoomBehavior } from "d3-zoom";
+import { zoom, zoomIdentity, zoomTransform, ZoomBehavior } from "d3-zoom";
 import "d3-transition";
 import { Plus, Minus, RotateCcw, Maximize2, Folder } from "lucide-react";
 import { api } from "../api";
@@ -17,7 +17,9 @@ type HNode = HierarchyPointNode<TreeNode> & { _collapsedChildren?: TreeNode[] };
 
 const ROW_H = 30;
 const COL_W = 210;
-const DEFAULT_EXPAND_DEPTH = 2;
+// Open on the root and its top-level sections only (each shows "N pages" and a + to expand). On a real site the fully
+// expanded tree is thousands of pixels tall, and a compact start is what makes it readable.
+const DEFAULT_EXPAND_DEPTH = 1;
 
 const statusColor = (status: number | null | undefined) => {
   if (!status) return "var(--text-faint)";
@@ -33,6 +35,11 @@ export default function SiteTree({ cid, onOpenPage }: { cid: number; onOpenPage:
   const svgRef = useRef<SVGSVGElement>(null);
   const zoomRef = useRef<ZoomBehavior<SVGSVGElement, unknown> | null>(null);
   const rootHRef = useRef<any>(null);
+  // view bookkeeping: keep the clicked node under the cursor when a branch opens, and start centred on the root
+  const anchorRef = useRef<{ node: any; screenY: number } | null>(null);
+  const layoutRef = useRef({ offsetX: 0 });
+  const lastCid = useRef<number | null>(null);
+  const recentre = useRef(false);
   const [, bump] = useState(0);
 
   useEffect(() => {
@@ -55,6 +62,7 @@ export default function SiteTree({ cid, onOpenPage }: { cid: number; onOpenPage:
   }, [raw]);
 
   const toggle = (d: any) => {
+    if (svgRef.current) anchorRef.current = { node: d, screenY: zoomTransform(svgRef.current).applyY(layoutRef.current.offsetX + d.x) };
     if (d.children) { d._collapsedChildren = d.children; d.children = null; }
     else if (d._collapsedChildren) { d.children = d._collapsedChildren; d._collapsedChildren = null; }
     bump((v) => v + 1);
@@ -77,6 +85,7 @@ export default function SiteTree({ cid, onOpenPage }: { cid: number; onOpenPage:
     root.each((n: any) => { minX = Math.min(minX, n.x); maxX = Math.max(maxX, n.x); });
     const offsetY = 40;
     const offsetX = height / 2 - (minX + maxX) / 2;
+    layoutRef.current = { offsetX };
 
     const svg = select(svgRef.current);
     svg.attr("viewBox", `0 0 ${width} ${height}`).attr("width", width).attr("height", height);
@@ -129,7 +138,7 @@ export default function SiteTree({ cid, onOpenPage }: { cid: number; onOpenPage:
 
       if (hasKids) {
         const btn = sel.append("g")
-          .attr("transform", `translate(${Math.min(labelText.length, 24) * 6.2 + 20},0)`)
+          .attr("transform", `translate(${Math.min(labelText.length, 24) * 7.1 + 22},0)`)
           .style("cursor", "pointer")
           .on("click", () => toggle(d));
         btn.append("circle").attr("r", 7).attr("fill", "var(--panel)").attr("stroke", "var(--border)");
@@ -146,7 +155,19 @@ export default function SiteTree({ cid, onOpenPage }: { cid: number; onOpenPage:
       .on("zoom", (event) => g.attr("transform", event.transform));
     zoomRef.current = zb;
     svg.call(zb);
-    svg.call(zb.transform, zoomIdentity);
+    // Keep the user's pan/zoom across re-layouts. After expanding a branch, hold that node where it was on screen;
+    // on first load (or "reset view") start centred vertically on the root, near the left edge.
+    const prev = zoomTransform(svgRef.current);
+    let next = prev;
+    if (anchorRef.current) {
+      const a = anchorRef.current; anchorRef.current = null;
+      next = zoomIdentity.translate(prev.x, a.screenY - (offsetX + a.node.x) * prev.k).scale(prev.k);
+    } else if (lastCid.current !== cid || recentre.current) {
+      const viewH = containerRef.current.clientHeight || 560;
+      next = zoomIdentity.translate(24, viewH / 2 - (offsetX + root.x));
+      lastCid.current = cid; recentre.current = false;
+    }
+    svg.call(zb.transform, next);
 
     return () => { svg.on(".zoom", null); };
   });
@@ -155,10 +176,7 @@ export default function SiteTree({ cid, onOpenPage }: { cid: number; onOpenPage:
     if (!svgRef.current || !zoomRef.current) return;
     select(svgRef.current).transition().duration(200).call(zoomRef.current.scaleBy as any, factor);
   };
-  const resetView = () => {
-    if (!svgRef.current || !zoomRef.current) return;
-    select(svgRef.current).transition().duration(250).call(zoomRef.current.transform as any, zoomIdentity);
-  };
+  const resetView = () => { recentre.current = true; bump((v) => v + 1); };
 
   if (loading) return <div className="empty"><span className="spinner" /></div>;
   if (!raw) return <div className="card empty"><div className="empty-title">No pages to show yet</div></div>;

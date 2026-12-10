@@ -1,3 +1,4 @@
+import { useEscape } from "../lib/useEscape";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Search, Globe2, ArrowRight, CornerDownLeft, Plus, Gauge, Clock3, Command, LayoutDashboard, Link2Off, Network } from "lucide-react";
@@ -6,6 +7,7 @@ import ResourceIcon from "./ResourceIcon";
 
 export default function CommandPalette({ open, onClose, onNewCrawl }:
   { open: boolean; onClose: () => void; onNewCrawl: () => void }) {
+  useEscape(onClose, open);
   const [q, setQ] = useState("");
   const [results, setResults] = useState<{ domains: any[]; pages: any[] }>({ domains: [], pages: [] });
   const [active, setActive] = useState(0);

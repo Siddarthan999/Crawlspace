@@ -1,3 +1,4 @@
+import { useEscape } from "../lib/useEscape";
 import { useEffect, useState } from "react";
 import { api } from "../api";
 import { StatusBadge, IndexableBadge, SeverityBadge, RenderedBadge } from "./Badges";
@@ -5,6 +6,7 @@ import ExternalLinkButton from "./ExternalLinkButton";
 import ResourceIcon from "./ResourceIcon";
 
 export default function PageDrawer({ cid, pageId, onClose }: { cid: number; pageId: number; onClose: () => void }) {
+  useEscape(onClose);
   const [data, setData] = useState<any>(null);
   const [tab, setTab] = useState<"overview" | "links" | "headers" | "issues">("overview");
 

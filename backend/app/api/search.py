@@ -1,5 +1,5 @@
 from fastapi import APIRouter, Depends
-from sqlalchemy import select, func, or_
+from sqlalchemy import case, select, func, or_
 from sqlalchemy.orm import Session
 
 from ..db import get_db
@@ -32,6 +32,9 @@ def global_search(q: str = "", limit: int = 8, db: Session = Depends(get_db)):
         page_rows = db.execute(
             select(Page.id, Page.crawl_id, Page.url, Page.title, Page.resource_type)
             .where(Page.crawl_id.in_(latest_ids), or_(Page.url.ilike(f"%{q}%"), Page.title.ilike(f"%{q}%")))
+            # real pages before images/PDFs, title matches before URL-only matches, then the shortest (most general) URL
+            .order_by(case((Page.resource_type == "page", 0), else_=1),
+                      case((Page.title.ilike(f"%{q}%"), 0), else_=1), func.length(Page.url))
             .limit(limit)
         ).all()
     dom_by_crawl = {}

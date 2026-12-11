@@ -5,7 +5,20 @@
   Crawl your sites, then keep Lighthouse, link checks, backlinks and Google Search Console in one place.
 </p>
 
-<!-- Add a screenshot or short GIF of the dashboard here, e.g. docs/assets/dashboard.png -->
+<p align="center">
+  <a href="https://siddarthan999.github.io/Crawlspace/"><b>Website &amp; demo clips</b></a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="docs/ADVANCED.md">Docs</a> ·
+  <a href="https://github.com/Siddarthan999/Crawlspace/issues">Issues</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Siddarthan999/Crawlspace/actions/workflows/ci.yml"><img src="https://github.com/Siddarthan999/Crawlspace/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-7E69E8" alt="MIT license"></a>
+  <a href="https://github.com/Siddarthan999/Crawlspace/releases"><img src="https://img.shields.io/github/v/release/Siddarthan999/Crawlspace?color=7E69E8" alt="Latest release"></a>
+</p>
+
+<p align="center"><a href="https://siddarthan999.github.io/Crawlspace/#demo"><img src="website/assets/img/dashboard.webp" alt="The Crawlspace dashboard" width="900"></a></p>
 
 ## Features
 
@@ -52,6 +65,10 @@ Everything is optional. Put values in `.env` (see [`.env.example`](.env.example)
 
 Step-by-step setup for Search Console, backlink sources and Lighthouse:
 **[Integrations setup →](docs/ADVANCED.md#integrations-setup)**
+
+## Status
+
+Crawlspace is v1.0, built for one person running it on their own machine: no login, no multi-user accounts. Backlinks are limited to free sources (see [why](docs/ADVANCED.md#integrations-setup)). I run and maintain it.
 
 ## Security
 
